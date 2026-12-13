@@ -16,10 +16,10 @@
         /// <param name="ev">The EventArgs.</param>
         public static void OnChangingItem(ChangingItemEventArgs ev)
         {
-            if (ev.Player.CurrentItem == null) 
+            if (ev.Player.CurrentItem == null)
                 return;
             SnakeContext? context = SnakeContext.Get(ev.Player.CurrentItem.Serial);
-            if (context is not { Playing: true }) 
+            if (context is not { Playing: true })
                 return;
 
             context.Playing = false;

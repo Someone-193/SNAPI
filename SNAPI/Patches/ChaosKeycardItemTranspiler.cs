@@ -24,7 +24,7 @@
         /// The segments of the Snake that are spawned in by default.
         /// </summary>
         public static readonly List<Vector2Int> StartSegments = [new(9, 5), new(8, 5), new(7, 5), new(6, 5), new(5, 5)];
-        
+
         /// <summary>
         /// A transpiler for InventorySystem.Items.Keycards.ChaosKeycardItem.ServerProcessCustomCmd.
         /// </summary>
@@ -36,28 +36,28 @@
             List<CodeInstruction> newInstructions = ListPool<CodeInstruction>.Pool.Get(instructions);
             int index = newInstructions.FindIndex(instruction => instruction.opcode == OpCodes.Ldc_I4_1);
             newInstructions.InsertRange(
-                index - 1, 
+                index - 1,
                 [
                     new CodeInstruction(OpCodes.Ldarg_0),
                     new CodeInstruction(OpCodes.Ldloc_1),
                     new CodeInstruction(OpCodes.Call, Method(typeof(ChaosKeycardItemTranspiler), nameof(OnMoved))),
                 ]);
-            
+
             index = newInstructions.FindIndex(instruction => instruction.opcode == OpCodes.Ldloc_2);
             newInstructions.InsertRange(
-                index + 8, 
+                index + 8,
                 [
                     new CodeInstruction(OpCodes.Ldarg_0),
                     new CodeInstruction(OpCodes.Ldloc_2),
                     new CodeInstruction(OpCodes.Call, Method(typeof(ChaosKeycardItemTranspiler), nameof(OnSwitchedAxes))),
                 ]);
-            
+
             foreach (CodeInstruction instruction in newInstructions)
                 yield return instruction;
-            
+
             ListPool<CodeInstruction>.Pool.Return(newInstructions);
         }
-        
+
         /// <summary>
         /// The method that fires when a SnakeNetworkMessage is sent.
         /// </summary>
@@ -92,7 +92,7 @@
                     Log.Debug("OnMoved failed to fire because SnakeContext could not be acquired.");
                     return;
                 }
-                
+
                 bool isNew = msg.HasFlag(SnakeNetworkMessage.SyncFlags.GameReset);
                 bool gameOver = msg.HasFlag(SnakeNetworkMessage.SyncFlags.GameOver);
                 bool newFood = msg.HasFlag(SnakeNetworkMessage.SyncFlags.HasNewFood);
@@ -104,7 +104,7 @@
                         context.Score++;
                         SPlayer.OnScore(new ScoreEventArgs(context));
                     }
-                    
+
                     context.NextFoodPosition = msg.NextFoodPosition ?? throw new NullReferenceException("Next food position was null!");
                 }
 
@@ -113,18 +113,18 @@
                     SPlayer.OnResumingSnake(new ResumingSnakeEventArgs(context));
                     context.Playing = true;
                 }
-                
+
                 context.Timer.Restart();
 
                 if (context is { Initialized: true, Playing: false, Started: false } && (isNew || msg.MoveOffset != Vector2Int.zero))
-                {   
+                {
                     context.Segments = new List<Vector2Int>(StartSegments);
                     context.Playing = true;
                     context.Timer.Restart();
                     context.Started = true;
                     SPlayer.OnStartingNewSnake(new StartingNewSnakeEventArgs(context));
                 }
-                
+
                 if (msg.MoveOffset != Vector2Int.zero)
                 {
                     if (!context.Initialized)
@@ -132,16 +132,16 @@
                         context.Initialized = true;
                         return;
                     }
-                    
+
                     context.Direction = msg.MoveOffset;
                     Vector2Int next = ConfineToPlayableArea(context.Segments.First() + context.Direction);
                     context.Segments.Insert(0, next);
                     context.CurrentHeadPosition = next;
-                    if (!newFood) 
+                    if (!newFood)
                         context.Segments.RemoveAt(context.Segments.Count - 1);
                     SPlayer.OnSnakeMove(new SnakeMoveEventArgs(context));
                 }
-                
+
                 if (gameOver)
                 {
                     SPlayer.OnGameOver(new GameOverEventArgs(context));
@@ -157,7 +157,7 @@
                 Log.Error(e);
             }
         }
-        
+
         /// <summary>
         /// Called when a player switches their direction.
         /// </summary>
@@ -170,16 +170,16 @@
                 Type t = obj.GetType();
                 int x = (sbyte)(t.GetField("x")?.GetValue(obj) ?? 0);
                 int y = (sbyte)(t.GetField("y")?.GetValue(obj) ?? 0);
-                
+
                 SnakeContext? context = SnakeContext.Get(keycard.ItemSerial);
                 if (context == null)
                 {
                     Log.Debug("OnMoved failed to fire because SnakeContext could not be acquired.");
                     return;
                 }
-                
+
                 context.Direction = new Vector2Int(x, y);
-                
+
                 SPlayer.OnSwitchAxes(new SwitchAxesEventArgs(context));
             }
             catch (Exception e)
@@ -187,7 +187,7 @@
                 Log.Error(e);
             }
         }
-        
+
         /// <summary>
         /// A method to determine where segments are despite wrapping around the screen.
         /// </summary>
@@ -206,7 +206,7 @@
             return new Vector2Int(x % XSize, y % YSize);
         }
     }
-    
+
     // [HarmonyPatch(typeof(ChaosKeycardItem), nameof(ChaosKeycardItem.GetNewEngine))]
     // public class SnakeEnginePostfix
     // {

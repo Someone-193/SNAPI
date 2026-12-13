@@ -53,11 +53,11 @@
 
     <ItemGroup>
         <Reference Include="0Harmony" HintPath="$(EXILED_REFERENCES)\0Harmony.dll" Private="false" />
-        <Reference Include="Assembly-CSharp-firstpass" HintPath="$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll" Private="false" />
-        <Reference Include="HintServiceMeow" HintPath="$(EXILED_REFERENCES)\HintServiceMeow-Exiled.dll" Private="false" />
+        <Reference Include="DigitalDust" HintPath="$(EXILED_REFERENCES)\DigitalDust.dll" Private="false" />
+        <Reference Include="HintServiceMeow" HintPath="$(EXILED_REFERENCES)\HintServiceMeow.dll" Private="false" />
         <Reference Include="Mirror" HintPath="$(EXILED_REFERENCES)\Mirror.dll" Private="false" />
         <Reference Include="RueI" HintPath="$(EXILED_REFERENCES)\RueI.dll" Private="false" />
-        <Reference Include="Snake" HintPath="$(EXILED_REFERENCES)\Snake.dll" Private="false" />
+        <Reference Include="Northwood.Snake" HintPath="$(EXILED_REFERENCES)\Northwood.Snake.dll" Private="false" />
         <Reference Include="UnityEngine.CoreModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll" Private="false" />
         <Reference Include="UnityEngine.PhysicsModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.PhysicsModule.dll" Private="false" />
     </ItemGroup>

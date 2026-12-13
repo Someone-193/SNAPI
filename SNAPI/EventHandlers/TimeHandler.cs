@@ -24,7 +24,7 @@
                 {
                     bool skip = context.TotalTimePlaying.TotalSeconds < 0.6F;
                     bool overrideValue = context.Timer.Elapsed.TotalSeconds > 0.6F;
-                    if (context.Playing) 
+                    if (context.Playing)
                         context.TotalTimePlaying += TimeSpan.FromSeconds(Time.deltaTime);
                     if (context.Playing && overrideValue && !skip)
                     {
@@ -33,18 +33,18 @@
                         context.Timer.Reset();
                     }
                 }
-                
+
                 foreach (Player key in SnakeMove.Cooldowns.Keys.ToArray())
                 {
                     double value = SnakeMove.Cooldowns[key];
-                    if (Main.Instance.Config.UseCooldown) 
+                    if (Main.Instance.Config.UseCooldown)
                         value -= Time.deltaTime;
                     SnakeMove.Cooldowns[key] = value;
-                    if (value > 0) 
+                    if (value > 0)
                         continue;
                     SnakeMove.Cooldowns.Remove(key);
                     SnakeContext? context = SnakeContext.Get(key.CurrentItem?.Serial ?? 0);
-                    if (context == null) 
+                    if (context == null)
                         continue;
                     SnakeMove.SavedDurations[key] = context.TotalTimePlaying.TotalSeconds;
                 }

@@ -104,17 +104,17 @@
       Dictionary<Type, List<ICommand>> dictionary = new();
       foreach (Type type1 in Assembly.GetTypes())
       {
-        if (type1.GetInterface("ICommand") != typeof(ICommand) || !Attribute.IsDefined(type1, typeof(CommandHandlerAttribute))) 
+        if (type1.GetInterface("ICommand") != typeof(ICommand) || !Attribute.IsDefined(type1, typeof(CommandHandlerAttribute)))
           continue;
         foreach (CustomAttributeData customAttributeData in type1.GetCustomAttributesData())
         {
           try
           {
-            if (customAttributeData.AttributeType != typeof(CommandHandlerAttribute)) 
+            if (customAttributeData.AttributeType != typeof(CommandHandlerAttribute))
               continue;
             Type type2 = (Type)customAttributeData.ConstructorArguments[0].Value;
             ICommand command1 = GetCommand(type1) ?? (ICommand)Activator.CreateInstance(type1);
-            if (command1.Command == "ForceSnake" && !Config.SoftDcCommandEnabled) 
+            if (command1.Command == "ForceSnake" && !Config.SoftDcCommandEnabled)
               continue;
             if (typeof(ParentCommand).IsAssignableFrom(type2))
             {
@@ -146,7 +146,7 @@
                 else
                   Log.Error($"An error has occurred while registering a command: {ex}");
               }
-              
+
               Commands[type2][type1] = command1;
             }
           }

@@ -1,7 +1,6 @@
 ﻿namespace SNAPI.Commands
 {
     using System;
-    using System.Collections.Generic;
     using CommandSystem;
     using Exiled.API.Features;
     using InventorySystem.Items.Keycards.Snake;
@@ -17,7 +16,7 @@
         /// Gets the Command's name.
         /// </summary>
         public string Command => "ForceSnake";
-        
+
         /// <summary>
         /// Gets the Command's description.
         /// </summary>
@@ -27,7 +26,7 @@
         /// Gets the Command's aliases.
         /// </summary>
         public string[] Aliases => [];
-        
+
         /// <summary>
         /// Called when the command is called.
         /// </summary>
@@ -43,20 +42,20 @@
                 response = "Usage: ForceSnake <RA ID>";
                 return false;
             }
-            
+
             if (!int.TryParse(arguments.At(0), out int id))
             {
                 response = "Please specify a valid ID.";
                 return false;
             }
-            
+
             Player target = Player.Get(id);
             if (!SnakeContext.Get(target.CurrentItem?.Serial ?? 0)?.Playing ?? true)
             {
                 response = "The target is not playing Snake right now, try again later";
                 return true;
             }
-            
+
             target.Connection.Send(SnakeNetworkMessage.NewGameOver());
             response = "Done!";
             return true;

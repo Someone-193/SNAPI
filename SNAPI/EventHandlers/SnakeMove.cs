@@ -24,12 +24,12 @@
         /// A Dictionary of Players and their cooldowns.
         /// </summary>
         public static readonly Dictionary<Player, double> Cooldowns = new();
-        
+
         /// <summary>
         /// A dictionary of Players and their time playing snake to be ignored.
         /// </summary>
         public static readonly Dictionary<Player, double> SavedDurations = new();
-        
+
 #if RUEI
         private static TimedElemRef<SetElement> Curr { get; set; } = null!;
 #endif
@@ -40,7 +40,7 @@
         /// <param name="ev">The EventArgs.</param>
         public static void OnSnakeMove(SnakeMoveEventArgs ev)
         {
-            if (ev.Player.RemoteAdminAccess && !Main.Instance.Config.SettingsAffectAdmins) 
+            if (ev.Player.RemoteAdminAccess && !Main.Instance.Config.SettingsAffectAdmins)
                 return;
             if (ev.Player.CheckPermission(Main.Instance.Config.SnakePermission))
                 return;
@@ -57,10 +57,10 @@
                     ev.Context.ForceStop();
                     ShowUnequipHint(ev, cooldownRemaining, ev.Context.StoppingAttempts);
                 }
-                
+
                 return;
             }
-            
+
             if (!SavedDurations.TryGetValue(ev.Player, out double ignoredPrevious))
                 ignoredPrevious = 0;
             if (ev.Context.TotalTimePlaying.TotalSeconds > Main.Instance.Config.MaxPlaytime + ignoredPrevious)
@@ -79,7 +79,7 @@
         /// <param name="stoppingAttempts">The amount of times the Player has tried to play Snake while on cooldown.</param>
         public static void ShowUnequipHint(SnakeMoveEventArgs ev, double cooldownRemaining, int stoppingAttempts)
         {
-            if (cooldownRemaining == 0) 
+            if (cooldownRemaining == 0)
                 cooldownRemaining = Main.Instance.Config.CooldownTime;
             string timeRemaining = $"{Math.Round(cooldownRemaining, 1)}";
             string message = Main.Instance.Config.ForceUnequipMessage.Replace("{0}", timeRemaining);
